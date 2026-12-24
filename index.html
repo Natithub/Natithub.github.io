@@ -70,7 +70,7 @@ h1{font-size:15vw;margin:18px 0}
 @media screen and (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:scroll()){
     body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--red);z-index:5;pointer-events:none;transform-origin:left;animation:readProgress linear both;animation-timeline:scroll(root)}
-    .hills{animation:mountains linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+
   }
   .arrive:not(:focus-within){animation:rise .62s cubic-bezier(.2,.72,.25,1) both}
   @media(min-width:721px){
@@ -79,7 +79,6 @@ h1{font-size:15vw;margin:18px 0}
     .project:nth-child(2){animation-delay:170ms}
   }
 }
-.skill{padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,2.2vw,34px);letter-spacing:-.04em}
 #contact{padding:38px 0 45px;border-top:4px double}
 #contact p{max-width:47ch}
 .social{display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:30px;font:15px 'Courier New',monospace}
@@ -89,7 +88,6 @@ h1{font-size:min(6.6vw,99px)}
 @media(max-width:720px){
 .logo{font-size:10.8vw}
 h1{font-size:15vw}
-#skills{margin-top:34px}
 #contact{margin-top:0}
 .email{overflow-wrap:anywhere}
 }
@@ -117,8 +115,7 @@ nav a+a:before{position:absolute;left:max(-39px,-2.5vw);content:"";height:1em;wi
 figure{margin:0;min-width:0}
 .print{overflow:hidden;background:var(--paper)}
 
-@keyframes mountains{from{transform:translateY(0)}to{transform:translateY(-12px)}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.print{clip-path:inset(0 0 12px)}}}
+
 figcaption{display:flex;align-items:center;gap:15px;padding:13px 0 0;border-top:1px solid;margin-top:2px}
 figcaption strong{color:var(--red)}
 figcaption a{font-weight:bold;font-size:clamp(18px,1.65vw,25px);letter-spacing:-.035em}
@@ -133,9 +130,6 @@ figcaption i{margin-left:auto;font-size:16px}
 .story{columns:2;column-gap:2.5vw;column-rule:1px solid var(--line)}
 .story p{font-size:clamp(18px,1.35vw,21px);margin:0 0 .85em;max-width:none;orphans:2;widows:2}
 .story p:first-child:first-letter{float:left;color:var(--red);font:700 4.35em/.82 Georgia,serif;margin:.04em .08em 0 0}
-#skills{border-left:1px solid;padding-left:3vw}
-#skills h2{border-bottom:3px solid;padding-bottom:12px}
-#skills h3{font-size:30px;margin-top:32px}
 dt{color:var(--red);margin:20px 0 7px}
 dd{margin:0;line-height:1.5}
 #contact{text-align:center}#contact p{margin-inline:auto}.social{justify-content:center}
@@ -145,25 +139,120 @@ dd{margin:0;line-height:1.5}
 .logo{font-size:10.35vw;margin:12px 0 16px}
 nav a+a:before,.bar .meta,.byline span{display:none}
 nav{font-family:Arial,sans-serif}
-#skills{border:0;padding:24px 0 0;border-top:4px double}
 #front{padding-bottom:24px}
 figcaption{margin-top:5px}
+}
+/* Motion for the print edition */
+html{overflow-x:clip}
+.spread,.plate,.print,nav a,.bar,h1>span,#story em{position:relative}
+.seal{width:clamp(80px,8.4vw,126px);position:absolute;top:-7%;right:-3%;color:var(--red);background:var(--paper);border-radius:50%;transform:rotate(13deg);pointer-events:none}
+.seal svg{display:block;width:100%;fill:none;stroke:currentColor}
+.seal text{fill:currentColor;stroke:none;font:bold 11.7px Arial;letter-spacing:1.25px}
+.seal span{position:absolute;inset:0;display:grid;place-items:center;font:bold 1.9em 'Times New Roman';letter-spacing:-.09em;padding-right:.1em}
+.plate{overflow:hidden;margin-bottom:22px;background:var(--paper);border-bottom:1px solid;padding-bottom:5px}
+.plate img{margin:0;padding:0;border:0}
+h1>span,h1>span>span{display:block}
+h1>span{clip-path:inset(-.05em -.12em -.17em)}
+.logo{white-space:nowrap}
+.logo .letter{display:inline-block}
+nav a:after,#story em:after{content:'';position:absolute;bottom:-5px;height:2px;left:0;right:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+nav a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#story em{white-space:nowrap}
+#story em:after{bottom:0;height:.09em;transform:rotate(-2deg);clip-path:polygon(0 55%,33% 5%,82% 0,100% 38%,75% 48%,6% 100%)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:24px/1 Arial;color:var(--red)}
+details[open] summary:after{transform:rotate(45deg)}
+@media(max-width:960px){.seal span{font-size:24px}}
+@media(max-width:720px){.hills{margin:0}.spread{margin-top:46px}.seal{width:clamp(62px,16vw,96px);right:-2%;top:-9%}.seal span{font-size:clamp(20px,5vw,30px)}#story{font-size:clamp(36px,9vw,50px)}}
+@media(prefers-reduced-motion:no-preference){
+:root{--ease:cubic-bezier(.19,.86,.21,1)}
+@keyframes typeset{from{transform:translateY(115%) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ink{from{clip-path:inset(0 50%)}to{clip-path:inset(0 -2%)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.65) rotate(-26deg)}62%{opacity:1;transform:scale(.87) rotate(16deg)}100%{transform:scale(1) rotate(13deg)}}
+@keyframes fold{from{transform:perspective(1100px) rotateY(var(--angle));opacity:0;filter:brightness(.55)}to{transform:perspective(1100px) rotateY(0);opacity:1;filter:brightness(1)}}
+@keyframes settle{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes expose{from{clip-path:inset(0 0 100%);transform:scale(1.15)}to{clip-path:inset(0);transform:none}}
+@keyframes roller{from{top:0;opacity:1}to{top:100%;opacity:1}}
+@keyframes turn{to{transform:rotate(210deg)}}
+@keyframes zoom{to{transform:scale(1.22) translateY(4%)}}
+@keyframes mark{from{transform:scaleX(0) rotate(-2deg)}to{transform:scaleX(1) rotate(-2deg)}}
+.logo{clip-path:inset(-15% -4% 0)}
+.letter{animation:typeset .68s var(--ease) calc(var(--n)*24ms) backwards}
+nav{animation:ink .65s var(--ease) backwards;transform-origin:center}
+h1>span>span{animation:typeset .84s var(--ease) .19s backwards}
+h1>span:nth-child(2)>span{animation-delay:.29s}
+h1>span:nth-child(3)>span{animation-delay:.39s}
+.intro p,.cta,figcaption{animation:settle .75s var(--ease) .51s backwards}
+.print{isolation:isolate}
+.folding .hills{visibility:hidden}
+.leaf{background:var(--paper);position:absolute;inset:0 auto 0 var(--x);width:25%;overflow:hidden;transform-origin:left center;animation:fold .82s var(--ease) var(--delay) backwards}
+.leaf img{width:400%;position:absolute;top:0;left:var(--offset);mix-blend-mode:multiply}
+.dark .leaf img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.seal{animation:stamp .45s ease-out 1.02s backwards}
+.project.arrive:not(:focus-within){animation:none}
+.project:nth-child(2){--lag:.16s}
+.arrive .plate img{animation:expose 1s var(--ease) var(--lag,0s) backwards}
+.arrive .plate:after{content:"";opacity:0;position:absolute;left:0;width:100%;height:4px;background:var(--red);animation:roller 1s var(--ease) var(--lag,0s)}
+.arrive h3,.arrive h2{animation:typeset .8s var(--ease) var(--lag,0s) backwards}
+.arrive #story em:after{animation:mark .58s var(--ease) .42s backwards}
+details[open] p{animation:settle .45s var(--ease)}
+summary:after,nav a:after,.cta,.plate img,.social a{transition:transform .45s var(--ease),background-color .3s,color .3s}
+@media(hover:hover){
+.project:hover .plate img{transform:scale(1.08)}
+.cta:hover,.social a:hover{transform:translateY(-4px)}
+}
+@supports(animation-timeline:view()){
+.seal svg{animation:turn linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+.hills{animation:zoom linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.bar{animation:ink linear both;transform-origin:left;animation-timeline:view();animation-range:entry 0% entry 100%}
+}
+}
+.bottom{display:block}
+#about{max-width:1000px;margin:auto}
+#about .story p{max-width:none}
+.columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:30px 0 40px}
+.skill{padding-inline:1.55vw}
+.skill+.skill{border-left:1px solid var(--line)}
+.skill:first-child{padding-left:0}
+.skill:last-child{padding-right:0}
+.skill h3{margin:0;min-height:2.2em;display:flex;align-items:end;text-wrap:balance;font-size:clamp(24px,2.05vw,32px);line-height:1.1;letter-spacing:-.035em}
+.skill ul{list-style:none;padding:0;margin:15px 0 0;border-top:2px solid var(--red)}
+.skill li{padding:9px 0;font-size:1.1rem;line-height:1.3}
+.skill li+li{border-top:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+@media(max-width:1100px){
+.columns{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+.skill:nth-child(odd){padding-left:0;border-left:0}
+.skill:nth-child(even){padding-right:0}
+}
+@media(max-width:720px){
+.columns{display:block;padding:0 0 30px}
+.columns .skill{padding:0;margin-top:26px;border:none}
+.skill h3{min-height:0;font-size:26px}
+.skill ul{margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+.skill.arrive{animation:settle .62s var(--ease) var(--delay) backwards}
 }
 </style>
 <header id="top"><div class="dateline"><time></time><span class="city">Addis Ababa, Ethiopia</span><button class="theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg><span>Dark mode</span></button></div><a class="logo" href="#top">Natnael Mezemir</a></header>
 <nav><a class="active" href="#top">Front page</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <main>
 <section id="front"><div class="intro"><div class="eyebrow">Student edition</div>
-<h1>Computer<br>Science<br><em>Student</em><b>.</b></h1>
+<h1 aria-label="Computer Science Student"><span><span>Computer</span></span> <span><span>Science</span></span> <span><span><em>Student</em><b>.</b></span></span></h1>
 <p>I’m Natnael Mezemir, a third-year student at Addis Ababa University. I design interfaces, build for the web, and write software for everyday tasks.</p>
 <a class="cta" href="#projects">View projects</a></div>
-<figure><div class="print"><img class="hills" src="hills.webp" alt="An engraved mountain valley under a vermilion sun"></div>
+<figure><div class="spread"><div class="print"><img class="hills" src="hills.webp" alt="An engraved mountain valley under a vermilion sun"></div>
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120">
+<defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1 -86 0"/></defs>
+<circle cx="60" cy="60" r="56" stroke-width="2"/><circle cx="60" cy="60" r="38"/>
+<text><textPath href="#ring" textLength="269">ADDIS ABABA ✦ STUDENT EDITION ✦ </textPath></text></svg><span>NM</span></div></div>
 <figcaption><strong>In this edition</strong> <a href="#about">Why do we do it this way?</a> <i>From the author</i></figcaption></figure></section>
 <section id="projects" aria-labelledby="projects-title">
 <div class="bar"><h2 id="projects-title">Selected Projects</h2><span class="meta">Software &amp; Design</span></div>
 <div class="grid">
 <article class="project">
-<img src="campus.webp" alt="">
+<div class="plate"><img src="campus.webp" alt=""></div>
 <div class="meta current">Phase 3 · In progress</div>
 <h3>Smart University Student Management System</h3>
 <p>I’m currently working on a C++17 application for managing student records, course registration, grades, and waiting lists.</p>
@@ -172,7 +261,7 @@ figcaption{margin-top:5px}
 <p>Separate queues track registration requests and students waiting for a seat. Stacks keep a history of changes for undo and redo.</p>
 </details></article>
 <article class="project">
-<img src="airport.webp" alt="">
+<div class="plate"><img src="airport.webp" alt=""></div>
 <div class="meta">Desktop application</div>
 <h3>Airport Reservation and Ticketing System</h3>
 <p>A Java desktop application that lets agents search for flights, reserve seats, record payments, and issue tickets.</p>
@@ -193,12 +282,18 @@ figcaption{margin-top:5px}
 <p>It’s also why I’m drawn to UI/UX and web development. I like thinking through the little details. What should this button say? Where should it go? Then comes my favorite question. Do we even need it?</p>
 <p>I have big ambitions, and I’m still learning which ideas deserve my time. For now, I’m following my curiosity and getting better at turning it into something useful.</p>
 </div></section>
-<section id="skills"><h2>Skills</h2>
-<div class="skill">UI/UX Design</div>
-<div class="skill">Web Development</div>
-<h3>Project tools</h3>
-<dl><dt>Student management</dt><dd>C++17</dd><dt>Airport reservations</dt><dd>Java Swing, JDBC, SQL Server</dd></dl></section>
 </div>
+<section id="skills" aria-labelledby="skills-title">
+<div class="bar"><h2 id="skills-title">Skills</h2></div><div class="columns">
+<div class="skill" style="--delay:0ms"><h3>Design &amp; UI/UX</h3>
+<ul><li>UI/UX Design</li><li>Responsive Design</li><li>Graphic Design</li><li>Visual Design</li><li>User Interface Design</li></ul></div>
+<div class="skill" style="--delay:85ms"><h3>Programming &amp; Development</h3>
+<ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>Java</li><li>Python</li><li>C++</li><li>SQL</li></ul></div>
+<div class="skill" style="--delay:170ms"><h3>Technical Skills</h3>
+<ul><li>Data Structures &amp; Algorithms</li><li>Problem Solving</li><li>Software Testing</li><li>Database Design</li><li>Git &amp; GitHub</li></ul></div>
+<div class="skill" style="--delay:255ms"><h3>Tools &amp; Platforms</h3>
+<ul><li>Visual Studio Code</li><li>Figma</li><li>GitHub</li><li>Git</li><li>Microsoft SQL Server</li><li>Adobe Photoshop</li><li>Adobe Illustrator</li></ul></div>
+</div></section>
 <section id="contact"><h2>Get in Touch</h2>
 <p>Want to talk about design, web development, or a project? Send me a message.</p>
 <a class="email" href="mailto:natnaelmezemir@gmail.com">natnaelmezemir@gmail.com</a>
@@ -212,15 +307,48 @@ theme(localStorage.theme==='dark')
 q('.theme').onclick=()=>{localStorage.theme=localStorage.theme==='dark'?'light':'dark';theme(localStorage.theme==='dark')}
 function active(){all('nav a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#top')))}
 onhashchange=active;active()
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      observer.unobserve(entry.target)
-      entry.target.classList.add('arrive')
-      entry.target.addEventListener('animationend', () => entry.target.classList.remove('arrive'), {once:true})
+const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+if (motion.matches) {
+  const logo=q('.logo')
+  logo.setAttribute('aria-label',logo.textContent)
+  const letters=Array.from(logo.textContent,(char,i)=>{
+    const el=document.createElement('span')
+    el.className='letter'
+    el.textContent=char===' '?'\u00a0':char
+    el.style.setProperty('--n',i)
+    el.setAttribute('aria-hidden','true')
+    return el
+  })
+  logo.replaceChildren(...letters)
+  const print=q('.print'), art=q('.hills')
+  function unfold(){
+    if(!motion.matches || !art.naturalWidth || location.hash && location.hash!=='#top')return
+    print.classList.add('folding')
+    for(let i=0;i<4;i++){
+      const strip=document.createElement('div')
+      strip.className='leaf'
+      strip.style.cssText='--x:'+i*25+'%;--offset:'+(-100*i)+'%;--angle:'+(i%2?86:-86)+'deg;--delay:'+(150+i*95)+'ms'
+      const copy=art.cloneNode()
+      copy.className=''
+      copy.alt=''
+      strip.append(copy)
+      print.append(strip)
     }
-  }, {rootMargin:'0px 0px -16px 0px'})
-  all('.project, #about, #skills, #contact').forEach(el => observer.observe(el))
+    setTimeout(()=>{print.classList.remove('folding');all('.leaf').forEach(el=>el.remove())},1350)
+  }
+  if(art.complete)unfold()
+  else art.addEventListener('load',unfold,{once:true})
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue
+        const el=entry.target
+        observer.unobserve(el)
+        el.classList.add('arrive')
+        setTimeout(()=>el.classList.remove('arrive'),1450)
+      }
+    },{rootMargin:'0px 0px -12px 0px'})
+    all('.project,#about,.skill,#contact').forEach(el=>observer.observe(el))
+  }
 }
 </script></html>
