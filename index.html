@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natnael Mezemir — Computer Science Student</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191916;--paper:#faf9f4;--red:#c32b1c;--line:#a09f99;scroll-behavior:smooth}
+.dark{--ink:#faf8ef;--paper:#191918;--red:#ff796a;--line:#888;color-scheme:dark}
+body{margin:auto;width:90%;max-width:1350px;background:var(--paper);color:var(--ink);font:18px Georgia,'Times New Roman',serif}
+button,a{color:inherit;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+button:hover,a:hover,nav a.active{color:var(--red)}
+header,nav,.bar,footer,.theme,.eyebrow{display:flex;align-items:center;justify-content:space-between}
+header{display:grid;grid-template-columns:1fr auto 1fr;padding:25px 0 21px}
+.logo,h1,h2,h3{font-family:'Times New Roman',serif;margin:0;letter-spacing:-.055em;line-height:1}
+.logo{font-size:clamp(50px,6.2vw,94px);font-weight:bold}
+time,.theme,.meta,footer{font:13px 'Courier New',monospace}
+.theme{justify-self:end;gap:8px}
+nav{justify-content:center;gap:clamp(20px,5vw,78px);border-top:4px double;border-bottom:1px solid;padding:14px 0}
+nav,.eyebrow,.cta,.filter,.close{font:bold 14px Arial,sans-serif;text-transform:uppercase;letter-spacing:.095em}
+section{scroll-margin-top:20px}
+#front{display:grid;grid-template-columns:42% 58%;align-items:center;padding:clamp(35px,4vw,66px) 0}
+.eyebrow{justify-content:start;gap:10px;font-size:13px;letter-spacing:.14em;color:var(--red)}
+.eyebrow:before{content:'';width:9px;height:9px;background:currentColor}
+h1{font-size:clamp(64px,7.2vw,110px);line-height:.92;margin:22px 0}
+em{font-weight:400}
+b{color:var(--red)}
+p{line-height:1.48;margin:18px 0 26px;font-size:clamp(18px,1.5vw,23px);max-width:35ch}
+.cta{background:var(--ink);color:var(--paper);padding:15px 24px;display:inline-block;font-size:13px}
+.cta:hover{background:var(--red);color:var(--paper)}
+img{display:block;width:100%}
+.hills{mix-blend-mode:multiply}
+.dark .hills{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
+.bar{border-top:3px solid;border-bottom:1px solid;padding:15px 0}
+h2{font-size:clamp(36px,3.2vw,52px)}
+.filter{display:flex;gap:24px;font-size:13px}
+.filter [aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:25px 0 42px}
+.project{text-align:left;align-self:start}
+.project:not([hidden])~.project{border-left:1px solid var(--line);padding-left:1.65vw}
+.project:has(~.project:not([hidden])){padding-right:1.65vw}
+.project img{aspect-ratio:1.75;object-fit:cover}
+
+h3{margin:17px 0 8px;font-size:36px}
+.meta{text-transform:uppercase;letter-spacing:.06em}
+.bottom{display:grid;grid-template-columns:1fr 1fr;border-top:4px double;padding:42px 0;gap:6vw}
+.bottom p{max-width:42ch}
+.email{text-decoration:underline;text-underline-offset:5px;font-size:clamp(20px,2vw,32px)}
+footer{border-top:1px solid;padding:24px 0}
+dialog{width:min(92%,640px);background:var(--paper);color:var(--ink);padding:24px;border:1px solid}
+dialog::backdrop{background:#111a}
+dialog img{margin:20px 0}
+dialog p{max-width:100%;font-size:19px;margin-bottom:0}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:960px){time{max-width:145px}h1{font-size:7.6vw}#front{grid-template-columns:44% 56%}.intro p{padding-right:10px}.hills{height:100%;object-fit:cover;object-position:60%}}
+@media(max-width:720px){
+header{grid-template-columns:1fr auto;padding:16px 0}.logo{grid-row:2;grid-column:1/-1;text-align:center;margin-top:17px;font-size:12vw}time{max-width:none}time,.theme{font-size:12px}
+nav{font-size:12px;gap:0;justify-content:space-around;letter-spacing:.05em}
+#front,.grid,.bottom{display:block}
+h1{font-size:15vw;margin:18px 0}
+.hills{margin-top:28px;height:auto}
+#work .bar{align-items:start;flex-direction:column;gap:18px}
+.filter{gap:20px}
+.grid .project.project{width:100%;border:none;padding:0 0 28px}
+.grid{padding-bottom:8px}
+.bottom{padding:32px 0}#contact{margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@keyframes readProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@keyframes rise{from{opacity:.32;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media screen and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    body::before{content:"";position:fixed;inset:0 0 auto;height:3px;background:var(--red);z-index:5;pointer-events:none;transform-origin:left;animation:readProgress linear both;animation-timeline:scroll(root)}
+    .hills{animation:mountains linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+  }
+  .arrive:not(:focus-within){animation:rise .62s cubic-bezier(.2,.72,.25,1) both}
+  @media(min-width:721px){
+    .grid:has(.project[hidden]) .project,.project:first-child{animation-delay:0s}
+    #skills{animation-delay:85ms}
+    .project:nth-child(2){animation-delay:170ms}
+  }
+}
+.skill{padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,2.2vw,34px);letter-spacing:-.04em}
+#contact{padding:38px 0 45px;border-top:4px double}
+#contact p{max-width:47ch}
+.social{display:flex;flex-wrap:wrap;gap:18px 30px;margin-top:30px;font:15px 'Courier New',monospace}
+.social a{border-bottom:1px solid;padding-bottom:4px}
+h1{font-size:min(6.6vw,99px)}
+.intro p{max-width:min(36ch,95%)}
+@media(max-width:720px){
+.logo{font-size:10.8vw}
+h1{font-size:15vw}
+#skills{margin-top:34px}
+#contact{margin-top:0}
+.email{overflow-wrap:anywhere}
+}
+.project img{aspect-ratio:2;mix-blend-mode:multiply;margin-bottom:22px}
+.dark .project img{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
+.project h3{line-height:1.06;text-wrap:balance;font-size:clamp(30px,2.85vw,43px);margin:12px 0}
+.project p{max-width:51ch;font-size:1.125rem;margin:12px 0 18px}
+.project .meta{font-weight:bold;line-height:1.6}
+.current{color:var(--red)}
+summary{cursor:pointer;font:bold .875rem Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:13px 0;border-top:1px solid var(--line)}
+summary:hover,details[open] summary{color:var(--red)}
+@media(max-width:720px){
+nav{font-size:clamp(10px,2.8vw,12px);letter-spacing:.025em;justify-content:space-between}
+.project + .project{margin-top:10px}
+}
+header{display:block;padding:0;text-align:center}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:left;padding:12px 0;border-bottom:1px solid}
+.city,.byline,figcaption strong,dt{font:700 .8rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.09em}
+.city:before,.city:after{content:"◆";font-size:.72em;vertical-align:2px;color:var(--red);margin:0 13px}
+.logo{display:inline-block;line-height:1.18;font-size:min(8.7vw,131px);margin:10px 0 18px}
+nav{border-top:5px double;padding:12px 0}
+nav a{position:relative}
+nav a+a:before{position:absolute;left:max(-39px,-2.5vw);content:"";height:1em;width:1px;background:var(--line)}
+#front{padding:clamp(28px,3vw,48px) 0}
+figure{margin:0;min-width:0}
+.print{overflow:hidden;background:var(--paper)}
+
+@keyframes mountains{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.print{clip-path:inset(0 0 12px)}}}
+figcaption{display:flex;align-items:center;gap:15px;padding:13px 0 0;border-top:1px solid;margin-top:2px}
+figcaption strong{color:var(--red)}
+figcaption a{font-weight:bold;font-size:clamp(18px,1.65vw,25px);letter-spacing:-.035em}
+figcaption i{margin-left:auto;font-size:16px}
+.bar{border-top:5px double}
+.bar .meta{font-weight:bold}
+.project img{border-bottom:1px solid;padding-bottom:5px}
+.bottom{grid-template-columns:2.25fr 1fr;gap:3vw}
+#about h2{font-size:clamp(44px,5vw,75px);margin:14px 0 20px;text-wrap:balance}
+.byline{border-block:1px solid;padding:10px 0;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:400}
+.byline span{margin-left:auto;font:italic 17px Georgia,serif;letter-spacing:normal;text-transform:none}
+.story{columns:2;column-gap:2.5vw;column-rule:1px solid var(--line)}
+.story p{font-size:clamp(18px,1.35vw,21px);margin:0 0 .85em;max-width:none;orphans:2;widows:2}
+.story p:first-child:first-letter{float:left;color:var(--red);font:700 4.35em/.82 Georgia,serif;margin:.04em .08em 0 0}
+#skills{border-left:1px solid;padding-left:3vw}
+#skills h2{border-bottom:3px solid;padding-bottom:12px}
+#skills h3{font-size:30px;margin-top:32px}
+dt{color:var(--red);margin:20px 0 7px}
+dd{margin:0;line-height:1.5}
+#contact{text-align:center}#contact p{margin-inline:auto}.social{justify-content:center}
+@media(max-width:1050px){.story{columns:1}figcaption i{display:none}.hills{height:auto}.bottom{grid-template-columns:1.8fr 1fr}}
+@media(max-width:850px){.city{display:none}.dateline{grid-template-columns:1fr auto}time{max-width:none}figcaption{flex-wrap:wrap;gap:7px 14px}}
+@media(max-width:720px){
+.logo{font-size:10.35vw;margin:12px 0 16px}
+nav a+a:before,.bar .meta,.byline span{display:none}
+nav{font-family:Arial,sans-serif}
+#skills{border:0;padding:24px 0 0;border-top:4px double}
+#front{padding-bottom:24px}
+figcaption{margin-top:5px}
+}
+</style>
+<header id="top"><div class="dateline"><time></time><span class="city">Addis Ababa, Ethiopia</span><button class="theme"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 0111 3a9 9 0 1010 10Z"/></svg><span>Dark mode</span></button></div><a class="logo" href="#top">Natnael Mezemir</a></header>
+<nav><a class="active" href="#top">Front page</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="front"><div class="intro"><div class="eyebrow">Student edition</div>
+<h1>Computer<br>Science<br><em>Student</em><b>.</b></h1>
+<p>I’m Natnael Mezemir, a third-year student at Addis Ababa University. I design interfaces, build for the web, and write software for everyday tasks.</p>
+<a class="cta" href="#projects">View projects</a></div>
+<figure><div class="print"><img class="hills" src="hills.webp" alt="An engraved mountain valley under a vermilion sun"></div>
+<figcaption><strong>In this edition</strong> <a href="#about">Why do we do it this way?</a> <i>From the author</i></figcaption></figure></section>
+<section id="projects" aria-labelledby="projects-title">
+<div class="bar"><h2 id="projects-title">Selected Projects</h2><span class="meta">Software &amp; Design</span></div>
+<div class="grid">
+<article class="project">
+<img src="campus.webp" alt="">
+<div class="meta current">Phase 3 · In progress</div>
+<h3>Smart University Student Management System</h3>
+<p>I’m currently working on a C++17 application for managing student records, course registration, grades, and waiting lists.</p>
+<details><summary>How it works</summary>
+<p>A custom hash table finds students by ID. A binary search tree indexes the same records by name, so a user can type just the first few letters to find a student.</p>
+<p>Separate queues track registration requests and students waiting for a seat. Stacks keep a history of changes for undo and redo.</p>
+</details></article>
+<article class="project">
+<img src="airport.webp" alt="">
+<div class="meta">Desktop application</div>
+<h3>Airport Reservation and Ticketing System</h3>
+<p>A Java desktop application that lets agents search for flights, reserve seats, record payments, and issue tickets.</p>
+<details><summary>How it works</summary>
+<p>Agents find a passenger by name or passport number, select a flight, and choose a seat. Once the payment is recorded, the system generates a ticket with the seat number and fare.</p>
+<p>The interface uses Java Swing and connects to Microsoft SQL Server through JDBC. A separate dashboard lets administrators manage airports, flights, and user accounts.</p>
+</details></article>
+</div></section>
+<div class="bottom">
+<section id="about" aria-labelledby="story">
+<div class="eyebrow">About me</div>
+<h2 id="story">Why do we do it <em>this way?</em></h2>
+<div class="byline">By <strong>Natnael Mezemir</strong> <span>Addis Ababa University</span></div>
+<div class="story">
+<p>Give me a good idea and I’ll get excited. Give me a few minutes and I’ll probably have a dozen questions about it.</p>
+<p>I’m Natnael Mezemir, a third-year computer science student at Addis Ababa University. I love exploring what technology can do, especially when I can take an idea from a sketch to something I can put in someone’s hands.</p>
+<p>I have an entrepreneurial streak, too. When the excitement of a new idea wears off, would someone still use it tomorrow? That’s the part I want to figure out before I go all in.</p>
+<p>It’s also why I’m drawn to UI/UX and web development. I like thinking through the little details. What should this button say? Where should it go? Then comes my favorite question. Do we even need it?</p>
+<p>I have big ambitions, and I’m still learning which ideas deserve my time. For now, I’m following my curiosity and getting better at turning it into something useful.</p>
+</div></section>
+<section id="skills"><h2>Skills</h2>
+<div class="skill">UI/UX Design</div>
+<div class="skill">Web Development</div>
+<h3>Project tools</h3>
+<dl><dt>Student management</dt><dd>C++17</dd><dt>Airport reservations</dt><dd>Java Swing, JDBC, SQL Server</dd></dl></section>
+</div>
+<section id="contact"><h2>Get in Touch</h2>
+<p>Want to talk about design, web development, or a project? Send me a message.</p>
+<a class="email" href="mailto:natnaelmezemir@gmail.com">natnaelmezemir@gmail.com</a>
+<div class="social"><a href="https://github.com/Natithub">GitHub · Natithub</a><a href="https://t.me/username117">Telegram · @username117</a></div></section>
+</main><footer>© 2026 Natnael Mezemir<a href="#top">Back to top</a></footer>
+<script>
+const q=s=>document.querySelector(s),all=s=>document.querySelectorAll(s)
+q('time').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'full'})
+function theme(dark){document.documentElement.classList.toggle('dark',dark);q('.theme span').textContent=dark?'Light mode':'Dark mode'}
+theme(localStorage.theme==='dark')
+q('.theme').onclick=()=>{localStorage.theme=localStorage.theme==='dark'?'light':'dark';theme(localStorage.theme==='dark')}
+function active(){all('nav a').forEach(a=>a.classList.toggle('active',a.hash===(location.hash||'#top')))}
+onhashchange=active;active()
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      observer.unobserve(entry.target)
+      entry.target.classList.add('arrive')
+      entry.target.addEventListener('animationend', () => entry.target.classList.remove('arrive'), {once:true})
+    }
+  }, {rootMargin:'0px 0px -16px 0px'})
+  all('.project, #about, #skills, #contact').forEach(el => observer.observe(el))
+}
+</script></html>
